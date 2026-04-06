@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: transparent !important; }
+.widget {
+  width: 220px; padding: 14px 18px;
+  border-radius: 16px;
+  background: rgba(8, 14, 28, 0.75);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(53, 214, 199, 0.25);
+  box-shadow: 0 0 20px rgba(53, 214, 199, 0.15), 0 8px 24px rgba(0,0,0,0.4);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #edf4ff;
+  cursor: move;
+}
+.label { font-size: 10px; color: rgba(138,162,193,0.7); text-transform: uppercase; letter-spacing: 1px; }
+.balance { font-size: 22px; font-weight: 700; margin: 4px 0; color: #35d6c7; }
+.count { font-size: 11px; color: rgba(138,162,193,0.6); }
+</style>
+</head>
+<body data-tauri-drag-region>
+<div class="widget" data-tauri-drag-region>
+  <div class="label">总余额</div>
+  <div class="balance" id="w-balance">0 ETH</div>
+  <div class="count" id="w-count">0 个钱包</div>
+</div>
+</body>
+</html>
