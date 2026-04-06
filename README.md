@@ -1,111 +1,92 @@
-# Web3 钱包管理器
+# Web3 Wallet Manager
 
-朋友定制的批量 Web3 钱包管理工具。基于 Tauri v2 构建，单文件免安装 Windows 原生应用。
+A batch Web3 wallet management tool built with Tauri v2. Native Windows desktop app, single-file portable EXE. Custom build for a friend.
 
 ![screenshot](docs/screenshot.png)
 
-## 功能
+## Download
 
-### 钱包生成
-- 批量生成（无上限），Web Worker 多线程不卡界面
-- HD 钱包（BIP-39 助记词 + BIP-44 派生），12/24 词可选
-- 靓号地址生成（自定义前缀/后缀）
-- 趣味助记词模式（优先包含有趣的 BIP-39 词汇）
-- 增强随机性（多源熵混合）
+**[Download Latest Release](../../releases/latest)** — Single EXE, no installation needed. Just double-click and run.
 
-### 安全分片存储
-- 私钥分 3 段（22+21+21 hex），地址分 3 段（14+13+13 hex）
-- 助记词分 3 段存储
-- 自动分包导出（每包 N 个钱包，3 个 CSV + zip 下载）
-- AES-GCM 加密导出/导入（SubtleCrypto）
-- 单个分片泄露无法还原完整私钥
+## Features
 
-### 批量操作
-- **批量归集**（多 → 一）：自动扣 Gas，nonce 管理
-- **批量分发**（一 → 多）：固定/自定义金额
-- **钱包间随机互转**：模拟链上活跃度，随机金额+随机延迟
-- **环形转账**：A → B → C → ... → A
-- **均分转账**：选中钱包平均分配
-- **跨网络任务队列**：多条链依次执行
-- ERC-20 代币余额查询 + 批量转账
-- Gas 预估 + 交易状态实时追踪
+### Wallet Generation
+- Unlimited batch generation via Web Worker (non-blocking)
+- HD Wallet (BIP-39 mnemonic + BIP-44 derivation), 12/24 words
+- Vanity address generation (custom prefix/suffix)
+- Fun mnemonic mode (prioritizes interesting BIP-39 words)
+- Enhanced randomness (multi-source entropy mixing)
 
-### 管理功能
-- 钱包命名/别名，支持搜索
-- 钱包标签分组（空投、做市、热钱包等）
-- 地址二维码 + 一键复制
-- 余额快照历史对比
-- 导出地址列表（无私钥，方便分享空投名单）
-- 操作日志导出
+### Secure Shard Storage
+- Private key split into 3 parts (22+21+21 hex chars)
+- Address split into 3 parts (14+13+13 hex chars)
+- Mnemonic split into 3 parts
+- Auto-packaged export (N wallets per package, 3 CSVs + zip)
+- AES-GCM encrypted export/import (SubtleCrypto)
+- Any single shard leak cannot reconstruct the full key
 
-### 多网络支持
-以太坊主网 / BSC / Polygon / Arbitrum / Optimism / Base / Avalanche / 自定义 RPC
+### Batch Operations
+- **Batch Collect** (many → one): auto-deduct gas, nonce management
+- **Batch Distribute** (one → many): fixed or custom amounts
+- **Inter-wallet Random Transfer**: simulate on-chain activity with random amounts & delays
+- **Chain Transfer**: A → B → C → ... → A (ring)
+- **Equal Distribute**: selected wallet splits evenly to others
+- **Cross-network Task Queue**: execute across multiple chains sequentially
+- ERC-20 token balance query + batch transfer
+- Gas estimation + real-time transaction tracking
 
-### 桌面体验
-- Windows Mica/Acrylic 毛玻璃背景
-- 自定义标题栏 + 霓虹发光边框
-- 开屏动画（粒子 + 双层旋转光环）
-- 系统托盘（右键：显示/隐藏、余额小组件、退出）
-- 悬浮余额小组件（always-on-top 透明小窗口）
-- 亮/暗主题自动跟随系统
-- GPU 加速动画，60fps 流畅
+### Management
+- Wallet naming/aliases with search
+- Wallet tags & grouping (airdrop, market-making, hot wallet, etc.)
+- Address QR code + one-click copy
+- Balance snapshot history comparison
+- Export address list only (no private keys, for sharing airdrop lists)
+- Operation log export
 
-### 安全设计
-- 纯前端，私钥不离开本地
-- CDN 零依赖，JS 库内嵌
-- innerHTML XSS 防护（escapeHtml）
-- 分片合并完整性校验
-- 离线检测 + 离线可用
+### Multi-chain Support
+Ethereum / BSC / Polygon / Arbitrum / Optimism / Base / Avalanche / Custom RPC
 
-## 安装
+### Desktop Experience
+- Windows Mica/Acrylic glassmorphism background
+- Custom titlebar with neon glow border
+- Splash animation (particles + dual spinning rings)
+- System tray (right-click: show/hide, balance widget, quit)
+- Floating balance widget (always-on-top transparent mini window)
+- Dark/Light theme auto-follows system
+- GPU-accelerated 60fps animations
+- Responsive container-query layout
 
-### 免安装版（推荐）
-下载 [Releases](../../releases) 页面的 `Web3钱包管理器.exe`，双击运行。
+### Security
+- Pure frontend — private keys never leave local machine
+- Zero CDN dependency — JS libraries embedded
+- innerHTML XSS protection (escapeHtml)
+- Shard merge integrity validation
+- Offline detection + offline-capable
 
-### 从源码构建
-需要：Rust 1.94+、Visual Studio Build Tools (MSVC)
+## Build from Source
+
+Requirements: Rust 1.94+, Visual Studio Build Tools (MSVC)
 
 ```bash
-# 克隆仓库
 git clone https://github.com/shuaige121/web3-wallet-manager.git
 cd web3-wallet-manager
 
-# 安装 Tauri CLI
 cargo install tauri-cli
 
-# 构建
 cd src-tauri
 cargo tauri build
 ```
 
-产出在 `src-tauri/target/release/wallet-manager.exe`
+Output: `src-tauri/target/release/wallet-manager.exe`
 
-## 使用方法
+## Tech Stack
 
-1. 双击 EXE 启动（开屏动画 → 主界面）
-2. 左侧分包面板：依次上传 `01_head`、`02_middle`、`03_tail` 的 `wallets.csv`
-3. 自动合并还原完整地址和私钥
-4. 切换到「管理」tab 查余额，「转账」tab 做批量操作
+- **Tauri v2** — Rust native shell, WebView2 rendering
+- **ethers.js v6** — Wallet generation, signing, transactions
+- **JSZip** — Package zip bundling
+- **window-vibrancy** — Windows Mica/Acrylic effects
+- **SubtleCrypto** — AES-GCM encryption
 
-### 生成新钱包
-1. 「生成」tab → 输入数量 → 点击生成
-2. 可选 HD 模式（助记词派生）或靓号模式
-3. 自动分包导出为 zip（每包含 3 个 CSV 分片文件）
-
-### 批量转账
-1. 「转账」tab → 选择模式（归集/分发/互转/环形）
-2. 填写目标地址和金额
-3. 自动 Gas 预估 → 确认 → 执行
-4. 实时日志 + 交易追踪
-
-## 技术栈
-
-- **Tauri v2** — Rust 原生壳，WebView2 渲染
-- **ethers.js v6** — 钱包生成、签名、交易
-- **JSZip** — 分包 zip 打包
-- **window-vibrancy** — Windows Mica/Acrylic 效果
-- **SubtleCrypto** — AES-GCM 加密
-
-## 许可证
+## License
 
 [MIT](LICENSE)
